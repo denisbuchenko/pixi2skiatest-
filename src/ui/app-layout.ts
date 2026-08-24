@@ -8,6 +8,43 @@ export interface AppDOMRefs {
   statusEl: HTMLDivElement;
 }
 
+type Theme = 'light' | 'dark' | 'pink';
+
+const THEME_STORAGE_KEY = 'pixi-skia-theme';
+
+function createThemeSwitcher(): HTMLElement {
+  const themes: Array<{ id: Theme; label: string; symbol: string }> = [
+    { id: 'light', label: 'Светлая тема', symbol: '☀' },
+    { id: 'dark', label: 'Тёмная тема', symbol: '◐' },
+    { id: 'pink', label: 'Розовая тема', symbol: '♥' },
+  ];
+
+  const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+  const initialTheme: Theme = themes.some(({ id }) => id === savedTheme) ? savedTheme as Theme : 'dark';
+  const wrapper = createEl('div', 'theme-switcher');
+
+  const setTheme = (theme: Theme): void => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
+    wrapper.querySelectorAll<HTMLButtonElement>('.theme-button').forEach((button) => {
+      button.setAttribute('aria-pressed', String(button.dataset.theme === theme));
+    });
+  };
+
+  themes.forEach(({ id, label, symbol }) => {
+    const button = createEl('button', 'theme-button', symbol);
+    button.type = 'button';
+    button.dataset.theme = id;
+    button.title = label;
+    button.setAttribute('aria-label', label);
+    button.addEventListener('click', () => setTheme(id));
+    wrapper.append(button);
+  });
+
+  setTheme(initialTheme);
+  return wrapper;
+}
+
 function createEl<T extends keyof HTMLElementTagNameMap>(
   tag: T, className?: string, text?: string, ...children: HTMLElement[]
 ): HTMLElementTagNameMap[T] {
@@ -48,7 +85,10 @@ export function initAppLayout(): AppDOMRefs {
           createEl('h1', 'title', 'Pixi × Skia Studio')
         )
       ),
-      createEl('div', 'toolbar controls-slot')
+      createEl('div', 'header-actions', undefined,
+        createThemeSwitcher(),
+        createEl('div', 'controls-slot')
+      )
     ),
     createEl('section', 'hero', undefined,
       createEl('div', 'hero-copy', undefined,
