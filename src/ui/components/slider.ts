@@ -16,7 +16,9 @@ export function createSlider(callbacks: SliderCallbacks): SliderView {
 
   const prevButton = document.createElement('button');
   prevButton.type = 'button';
-  prevButton.textContent = UI_TEXT.prev;
+  prevButton.className = 'nav-button';
+  prevButton.textContent = '←';
+  prevButton.setAttribute('aria-label', UI_TEXT.prev);
   prevButton.addEventListener('click', callbacks.onPrev);
 
   const counter = document.createElement('output');
@@ -25,7 +27,9 @@ export function createSlider(callbacks: SliderCallbacks): SliderView {
 
   const nextButton = document.createElement('button');
   nextButton.type = 'button';
-  nextButton.textContent = UI_TEXT.next;
+  nextButton.className = 'nav-button';
+  nextButton.textContent = '→';
+  nextButton.setAttribute('aria-label', UI_TEXT.next);
   nextButton.addEventListener('click', callbacks.onNext);
 
   wrapper.append(prevButton, counter, nextButton);
