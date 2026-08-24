@@ -11,13 +11,13 @@ export function createControls(callbacks: ControlCallbacks): HTMLElement {
 
   const generateButton = document.createElement('button');
   generateButton.type = 'button';
-  generateButton.textContent = UI_TEXT.generate;
+  generateButton.innerHTML = `<span class="button-icon">✦</span><span>${UI_TEXT.generate}</span>`;
   generateButton.addEventListener('click', callbacks.onGenerateShape);
 
   const exportButton = document.createElement('button');
   exportButton.type = 'button';
   exportButton.className = 'primary';
-  exportButton.textContent = UI_TEXT.exportPdf;
+  exportButton.innerHTML = `<span>${UI_TEXT.exportPdf}</span><span class="button-icon">↗</span>`;
   exportButton.addEventListener('click', callbacks.onExportPDF);
 
   wrapper.append(generateButton, exportButton);
